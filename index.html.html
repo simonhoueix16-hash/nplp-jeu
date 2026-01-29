@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>N'oubliez pas les paroles</title>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  h1 { text-align: center; }
+  .question { margin-bottom: 40px; }
+  .reponse-video { display: none; margin-top: 10px; }
+  .reponse-tirets { font-size: 24px; letter-spacing: 10px; margin-top: 10px; }
+  button { margin-top: 10px; padding: 10px; }
+  img { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>N'oubliez pas les paroles !</h1>
+<p id="score">Score : 0 / 34</p>
+
+<!-- Générique au début -->
+<div id="generique" style="text-align:center; margin-bottom:40px;">
+  <h2>Bienvenue !</h2>
+  <p>Crédit musique et images : toi :)</p>
+  <video src="generique.mp4" controls width="300"></video>
+</div>
+
+<!-- QUESTION TEMPLATE : copie ce bloc pour chaque question et change les numéros et fichiers -->
+<!-- Exemple question 1 -->
+<div class="question" id="q1">
+  <h2>Question 1</h2>
+  <video src="question1.mp4" controls width="300"></video><br>
+  <img src="image1.jpg" alt="Indice" width="300"><br>
+  <p class="indice">Indice : Premier mot de la chanson</p>
+  <p class="reponse-tirets" data-reponse="BONJOUR"></p>
+  <button onclick="voirReponse(1)">Voir la réponse</button><br>
+  <video class="reponse-video" src="reponse1.mp4" controls width="300"></video>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="question" id="q2">
+  <h2>Question 2</h2>
+  <video src="question2.mp4" controls width="300"></video><br>
+  <img src="image2.jpg" alt="Indice" width="300"><br>
+  <p class="indice">Indice : Mot important du refrain</p>
+  <p class="reponse-tirets" data-reponse="CHANSON"></p>
+  <button onclick="voirReponse(2)">Voir la réponse</button><br>
+  <video class="reponse-video" src="reponse2.mp4" controls width="300"></video>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="question" id="q3">
+  <h2>Question 3</h2>
+  <video src="question3.mp4" controls width="300"></video><br>
+  <img src="image3.jpg" alt="Indice" width="300"><br>
+  <p class="indice">Indice : Nom de l’artiste</p>
+  <p class="reponse-tirets" data-reponse="MUSIQUE"></p>
+  <button onclick="voirReponse(3)">Voir la réponse</button><br>
+  <video class="reponse-video" src="reponse3.mp4" controls width="300"></video>
+</div>
+
+<!-- ... copie le bloc ci-dessus pour les questions 4 à 34, en changeant id, fichiers, indice et data-reponse ... -->
+
+<script>
+// Générer automatiquement les tirets
+function afficherTirets() {
+  const qElements = document.querySelectorAll('.reponse-tirets');
+  qElements.forEach(el => {
+    const reponse = el.getAttribute('data-reponse');
+    el.textContent = reponse.replace(/./g, '_ ');
+  });
+}
+
+// Score et bouton "Voir la réponse"
+let score = 0;
+
+function voirReponse(num) {
+  const q = document.getElementById('q' + num);
+  const tirets = q.querySelector('.reponse-tirets');
+  const reponse = tirets.getAttribute('data-reponse');
+  tirets.textContent = reponse;
+
+  const videoReponse = q.querySelector('.reponse-video');
+  videoReponse.style.display = 'block';
+  videoReponse.play();
+
+  score++;
+  document.getElementById('score').textContent = `Score : ${score} / 34`;
+}
+
+window.onload = afficherTirets;
+</script>
+
+</body>
+</html>
